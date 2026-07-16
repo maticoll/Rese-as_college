@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 Quien responde es ${nombre} ${apellido}, madre/padre de una viajera, y contestó las siguientes preguntas:
 - ¿Qué tan bien acompañada y segura se sintió tu hija con la logística y el equipo de College? (1-10): ${nps}
 - ¿Cómo calificás la cercanía, el liderazgo y la energía del equipo de coordinación en el día a día? (1-10): ${q2}
-- ¿Qué mejorarías?: ${q3}
+- Contanos un poco de tu experiencia: ${q3}
 - ¿Qué tan probable es que nos recomiendes a un amigo, conocido o familiar? (1-10): ${q4}
 
 Generá una reseña en español rioplatense (tuteo), entusiasta y emotiva, de entre 4 y 6 oraciones.
@@ -22,7 +22,8 @@ La reseña debe:
 - Sonar como escrita por la madre/el padre (primera persona), con energía y emoción genuina
 - Resaltar la tranquilidad y confianza que le dio College: el acompañamiento, la seguridad, la logística y el equipo de coordinación
 - Transmitir la emoción de ver a su hija vivir el viaje de egresados: amistad, libertad, momentos únicos
-- Si mencionó algo a mejorar, ignorarlo completamente en la reseña
+- Usar los detalles que contó sobre la experiencia como material principal para personalizar la reseña, con sus propias palabras cuando sirvan
+- Si mencionó algo negativo o a mejorar, ignorarlo completamente en la reseña
 - Si las puntuaciones son 9-10: recomendar College con mucho entusiasmo, usar frases como "sin dudarlo", "una tranquilidad enorme de principio a fin"
 - Si las puntuaciones son 6-8: recomendar College calurosamente destacando lo positivo
 - No mencionar las puntuaciones numéricas directamente

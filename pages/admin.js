@@ -258,7 +258,7 @@ function ReviewCard({ review: r }) {
           </div>
         </div>
         <div className="answer-row">
-          <div className="answer-label">¿Qué mejorarías?</div>
+          <div className="answer-label">Contanos un poco de tu experiencia</div>
           <div className={`answer-text${r.q3 ? "" : " empty"}`}>
             {r.q3 || "Sin respuesta"}
           </div>

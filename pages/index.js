@@ -317,6 +317,7 @@ export default function Home() {
                 aria-label="Volver a la pregunta anterior"
               >
                 <ArrowLeft />
+                Atrás
               </button>
               <button
                 className="btn btn-primary"
@@ -380,6 +381,7 @@ export default function Home() {
                 aria-label="Volver a la pregunta anterior"
               >
                 <ArrowLeft />
+                Atrás
               </button>
               <button
                 className="btn btn-primary"
@@ -393,7 +395,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* STEP 3: ¿Qué mejorarías? */}
+          {/* STEP 3: Contanos tu experiencia */}
           <div
             className={`step${step === 3 ? " visible" : ""}`}
             role="group"
@@ -405,14 +407,14 @@ export default function Home() {
               id="q3-label"
               ref={step === 3 ? stepQuestionRef : null}
             >
-              ¿Qué mejorarías?
+              Contanos un poco de tu experiencia
             </div>
             <label htmlFor="q3Text" className="sr-only">
-              ¿Qué mejorarías?
+              Contanos un poco de tu experiencia
             </label>
             <textarea
               id="q3Text"
-              placeholder="¿Hay algo que podríamos mejorar para la próxima vez?..."
+              placeholder="Contanos cómo vivieron el viaje, qué momentos destacás, cómo fue la experiencia para tu hija y para ustedes..."
               value={q3}
               onChange={(e) => setQ3(e.target.value)}
               aria-required="true"
@@ -424,6 +426,7 @@ export default function Home() {
                 aria-label="Volver a la pregunta anterior"
               >
                 <ArrowLeft />
+                Atrás
               </button>
               <button
                 className="btn btn-primary"
@@ -487,6 +490,7 @@ export default function Home() {
                 aria-label="Volver a la pregunta anterior"
               >
                 <ArrowLeft />
+                Atrás
               </button>
               <button
                 className="btn btn-primary"
