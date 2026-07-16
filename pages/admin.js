@@ -1,17 +1,20 @@
-import { useState, useEffect } from 'react';
-import Head from 'next/head';
+import { useState, useEffect } from "react";
+import Head from "next/head";
 
 export default function Admin() {
   const [authed, setAuthed] = useState(false);
-  const [password, setPassword] = useState('');
-  const [loginError, setLoginError] = useState('');
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [reviews, setReviews] = useState([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
-  const [fetchError, setFetchError] = useState('');
+  const [fetchError, setFetchError] = useState("");
 
   // Auto-login si hay sesión guardada
   useEffect(() => {
-    if (typeof window !== 'undefined' && sessionStorage.getItem('admin_auth') === '1') {
+    if (
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("admin_auth") === "1"
+    ) {
       setAuthed(true);
     }
   }, []);
@@ -24,42 +27,47 @@ export default function Admin() {
   }, [authed]);
 
   async function checkPassword() {
-    const res = await fetch('/api/reviews', {
-      headers: { 'x-admin-password': password },
+    const res = await fetch("/api/reviews", {
+      headers: { "x-admin-password": password },
     });
     if (res.ok) {
-      sessionStorage.setItem('admin_auth', '1');
+      sessionStorage.setItem("admin_auth", "1");
       setAuthed(true);
-      setLoginError('');
+      setLoginError("");
     } else {
-      setLoginError('Contraseña incorrecta');
-      setPassword('');
+      setLoginError("Contraseña incorrecta");
+      setPassword("");
     }
   }
 
   function logout() {
-    sessionStorage.removeItem('admin_auth');
+    sessionStorage.removeItem("admin_auth");
     setAuthed(false);
     setReviews([]);
-    setPassword('');
+    setPassword("");
   }
 
   async function loadReviews() {
     setLoadingReviews(true);
-    setFetchError('');
+    setFetchError("");
     try {
-      const pwd = typeof window !== 'undefined' ? sessionStorage.getItem('admin_pwd') || '' : '';
-      const res = await fetch('/api/reviews', {
-        headers: { 'x-admin-password': pwd },
+      const pwd =
+        typeof window !== "undefined"
+          ? sessionStorage.getItem("admin_pwd") || ""
+          : "";
+      const res = await fetch("/api/reviews", {
+        headers: { "x-admin-password": pwd },
       });
       if (!res.ok) {
-        setFetchError('Error al cargar las reseñas. Sesión expirada, por favor volvé a iniciar sesión.');
+        setFetchError(
+          "Error al cargar las reseñas. Sesión expirada, por favor volvé a iniciar sesión.",
+        );
         return;
       }
       const data = await res.json();
       setReviews(data);
     } catch {
-      setFetchError('Error de red al cargar las reseñas.');
+      setFetchError("Error de red al cargar las reseñas.");
     } finally {
       setLoadingReviews(false);
     }
@@ -68,7 +76,7 @@ export default function Admin() {
   function handlePasswordSubmit(e) {
     e.preventDefault();
     // Guardar en sessionStorage para usarla en loadReviews
-    sessionStorage.setItem('admin_pwd', password);
+    sessionStorage.setItem("admin_pwd", password);
     checkPassword();
   }
 
@@ -76,7 +84,7 @@ export default function Admin() {
   const total = reviews.length;
   const avgNps = total
     ? (reviews.reduce((s, r) => s + r.nps, 0) / total).toFixed(1)
-    : '—';
+    : "—";
   const today = reviews.filter((r) => {
     const d = new Date(r.created_at);
     const n = new Date();
@@ -104,10 +112,12 @@ export default function Admin() {
                 autoComplete="current-password"
                 autoFocus
               />
-              {loginError && (
-                <div className="login-error">{loginError}</div>
-              )}
-              <button type="submit" className="btn btn-primary" style={{ marginTop: 0, width: '100%' }}>
+              {loginError && <div className="login-error">{loginError}</div>}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                style={{ marginTop: 0, width: "100%" }}
+              >
                 Entrar
               </button>
             </form>
@@ -122,7 +132,7 @@ export default function Admin() {
       <Head>
         <title>Admin — College Uruguay</title>
       </Head>
-      <div style={{ minHeight: '100dvh', width: '100%' }}>
+      <div style={{ minHeight: "100dvh", width: "100%" }}>
         <div className="topbar">
           <div>
             <div className="topbar-title">Panel de Reseñas</div>
@@ -137,7 +147,7 @@ export default function Admin() {
           {/* Stats */}
           <div className="stats-grid">
             <div className="stat-card">
-              <div className="stat-value">{total || '—'}</div>
+              <div className="stat-value">{total || "—"}</div>
               <div className="stat-label">Reseñas negativas</div>
             </div>
             <div className="stat-card">
@@ -145,15 +155,31 @@ export default function Admin() {
               <div className="stat-label">NPS promedio</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value">{total ? today : '—'}</div>
+              <div className="stat-value">{total ? today : "—"}</div>
               <div className="stat-label">Hoy</div>
             </div>
           </div>
 
           {/* List header */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 16,
+            }}
+          >
             <div className="section-title" style={{ marginBottom: 0 }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -162,7 +188,16 @@ export default function Admin() {
               Feedback negativo (NPS 1–5)
             </div>
             <button className="refresh-btn" onClick={loadReviews}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <polyline points="23 4 23 10 17 10" />
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
               </svg>
@@ -172,18 +207,18 @@ export default function Admin() {
 
           {/* Reviews list */}
           <div id="reviewsList">
-            {loadingReviews && (
-              <div className="state-msg">Cargando...</div>
-            )}
+            {loadingReviews && <div className="state-msg">Cargando...</div>}
             {fetchError && (
-              <div className="state-msg" style={{ color: '#ef4444' }}>{fetchError}</div>
+              <div className="state-msg" style={{ color: "#ef4444" }}>
+                {fetchError}
+              </div>
             )}
             {!loadingReviews && !fetchError && reviews.length === 0 && (
               <div className="state-msg">No hay reseñas negativas aún.</div>
             )}
-            {!loadingReviews && !fetchError && reviews.map((r) => (
-              <ReviewCard key={r.id} review={r} />
-            ))}
+            {!loadingReviews &&
+              !fetchError &&
+              reviews.map((r) => <ReviewCard key={r.id} review={r} />)}
           </div>
         </div>
       </div>
@@ -193,35 +228,39 @@ export default function Admin() {
 
 function ReviewCard({ review: r }) {
   const date = new Date(r.created_at);
-  const dateStr = date.toLocaleDateString('es-UY', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  const dateStr = date.toLocaleDateString("es-UY", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
-  const badgeClass = r.nps <= 3 ? 'nps-badge low' : 'nps-badge mid';
+  const badgeClass = r.nps <= 3 ? "nps-badge low" : "nps-badge mid";
 
   return (
     <div className="review-card">
       <div className="review-card-header">
         <div>
-          <div className="reviewer-name">{r.nombre} {r.apellido}</div>
+          <div className="reviewer-name">
+            {r.nombre} {r.apellido}
+          </div>
           <div className="reviewer-date">{dateStr}</div>
         </div>
         <span className={badgeClass}>NPS {r.nps}</span>
       </div>
       <div className="answers-grid">
         <div className="answer-row">
-          <div className="answer-label">¿Qué fue lo que más disfrutaste?</div>
-          <div className={`answer-text${r.q2 ? '' : ' empty'}`}>
-            {r.q2 || 'Sin respuesta'}
+          <div className="answer-label">
+            Equipo de coordinación (cercanía, liderazgo y energía)
+          </div>
+          <div className={`answer-text${r.q2 ? "" : " empty"}`}>
+            {r.q2 ? `${r.q2} / 10` : "Sin respuesta"}
           </div>
         </div>
         <div className="answer-row">
           <div className="answer-label">¿Qué mejorarías?</div>
-          <div className={`answer-text${r.q3 ? '' : ' empty'}`}>
-            {r.q3 || 'Sin respuesta'}
+          <div className={`answer-text${r.q3 ? "" : " empty"}`}>
+            {r.q3 || "Sin respuesta"}
           </div>
         </div>
         {r.q4 && (

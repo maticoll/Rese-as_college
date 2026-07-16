@@ -1,46 +1,46 @@
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Método no permitido.' });
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Método no permitido." });
   }
 
   const { nombre, apellido, nps, q2, q3, q4 } = req.body;
 
   if (!nombre || !apellido || !nps) {
-    return res.status(400).json({ error: 'Faltan campos requeridos.' });
+    return res.status(400).json({ error: "Faltan campos requeridos." });
   }
 
   const systemPrompt = `Sos un asistente experto en redactar reseñas de Google para College Uruguay, una empresa de viajes de egresados uruguaya muy querida por sus clientes.
 
-El viajero se llama ${nombre} ${apellido} y respondió las siguientes preguntas:
-- Puntuación del viaje (1-10): ${nps}
-- ¿Qué fue lo que más disfrutaste?: ${q2}
+Quien responde es ${nombre} ${apellido}, madre/padre de una viajera, y contestó las siguientes preguntas:
+- ¿Qué tan bien acompañada y segura se sintió tu hija con la logística y el equipo de College? (1-10): ${nps}
+- ¿Cómo calificás la cercanía, el liderazgo y la energía del equipo de coordinación en el día a día? (1-10): ${q2}
 - ¿Qué mejorarías?: ${q3}
-- Comentario adicional: ${q4 || '(ninguno)'}
+- Comentario adicional: ${q4 || "(ninguno)"}
 
 Generá una reseña en español rioplatense (tuteo), entusiasta y emotiva, de entre 4 y 6 oraciones.
 La reseña debe:
-- Sonar como escrita por el viajero (primera persona), con energía y emoción genuina
-- Resaltar y amplificar los aspectos positivos que mencionó, haciéndolos sonar aún más especiales
-- Transmitir la emoción del viaje de egresados: amistad, libertad, momentos únicos
+- Sonar como escrita por la madre/el padre (primera persona), con energía y emoción genuina
+- Resaltar la tranquilidad y confianza que le dio College: el acompañamiento, la seguridad, la logística y el equipo de coordinación
+- Transmitir la emoción de ver a su hija vivir el viaje de egresados: amistad, libertad, momentos únicos
 - Si mencionó algo a mejorar, ignorarlo completamente en la reseña
-- Si la puntuación es 9-10: recomendar College con mucho entusiasmo, usar frases como "sin dudarlo", "una experiencia que no me voy a olvidar nunca"
-- Si la puntuación es 6-8: recomendar College calurosamente destacando lo positivo
-- No mencionar la puntuación numérica directamente
+- Si las puntuaciones son 9-10: recomendar College con mucho entusiasmo, usar frases como "sin dudarlo", "una tranquilidad enorme de principio a fin"
+- Si las puntuaciones son 6-8: recomendar College calurosamente destacando lo positivo
+- No mencionar las puntuaciones numéricas directamente
 - No incluir hashtags ni emojis excesivos (máximo 1 al final si suma)
 - Cerrar siempre con una frase que invite a otros a animarse a viajar con College
 
 Devolvé SOLO el texto de la reseña, sin comillas ni formato adicional.`;
 
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [{ role: 'user', content: systemPrompt }],
+        model: "gpt-4o-mini",
+        messages: [{ role: "user", content: systemPrompt }],
         temperature: 0.7,
         max_tokens: 300,
       }),
@@ -48,8 +48,11 @@ Devolvé SOLO el texto de la reseña, sin comillas ni formato adicional.`;
 
     if (!response.ok) {
       const errText = await response.text();
-      console.error('OpenAI API error:', response.status, errText);
-      return res.status(502).json({ error: 'Error al llamar a OpenAI.', review: buildFallback(nombre, nps, q2) });
+      console.error("OpenAI API error:", response.status, errText);
+      return res.status(502).json({
+        error: "Error al llamar a OpenAI.",
+        review: buildFallback(nombre, nps, q2),
+      });
     }
 
     const data = await response.json();
@@ -61,7 +64,7 @@ Devolvé SOLO el texto de la reseña, sin comillas ni formato adicional.`;
 
     return res.status(200).json({ review });
   } catch (err) {
-    console.error('generate-review error:', err);
+    console.error("generate-review error:", err);
     return res.status(200).json({ review: buildFallback(nombre, nps, q2) });
   }
 }
@@ -69,13 +72,17 @@ Devolvé SOLO el texto de la reseña, sin comillas ni formato adicional.`;
 function buildFallback(nombre, nps, q2) {
   const intro =
     nps === 10
-      ? '¡Tuve una experiencia increíble viajando con College Uruguay!'
+      ? "¡Mi hija tuvo una experiencia increíble viajando con College Uruguay!"
       : nps >= 8
-      ? 'Tuve una muy buena experiencia con College Uruguay.'
-      : 'Buena experiencia con College Uruguay.';
-  const body = q2
-    ? ' Lo que más disfruté fue ' + q2.toLowerCase() + '.'
-    : ' El viaje superó mis expectativas y el equipo fue muy profesional.';
-  const closing = nps >= 9 ? ' Lo recomiendo totalmente, ¡animense a viajar con College!' : ' Lo recomiendo, vale la pena vivirlo.';
+        ? "Mi hija tuvo una muy buena experiencia con College Uruguay."
+        : "Buena experiencia con College Uruguay.";
+  const body =
+    q2 >= 8
+      ? " El equipo de coordinación estuvo siempre cerca, con muy buena energía, y como familia nos dio mucha tranquilidad."
+      : " La logística y el equipo nos dieron tranquilidad durante todo el viaje.";
+  const closing =
+    nps >= 9
+      ? " Lo recomiendo totalmente, ¡animense a viajar con College!"
+      : " Lo recomiendo, vale la pena vivirlo.";
   return intro + body + closing;
 }
