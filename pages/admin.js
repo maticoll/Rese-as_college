@@ -265,7 +265,9 @@ function ReviewCard({ review: r }) {
         </div>
         {r.q4 && (
           <div className="answer-row">
-            <div className="answer-label">Comentario adicional</div>
+            <div className="answer-label">
+              ¿Qué tan probable es que nos recomiendes? (1-10)
+            </div>
             <div className="answer-text">{r.q4}</div>
           </div>
         )}

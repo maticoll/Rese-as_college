@@ -92,7 +92,7 @@ export default function Home() {
   const [nps, setNps] = useState(0);
   const [q2, setQ2] = useState(0);
   const [q3, setQ3] = useState("");
-  const [q4, setQ4] = useState("");
+  const [q4, setQ4] = useState(0);
   const [reviewText, setReviewText] = useState("");
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -102,7 +102,7 @@ export default function Home() {
   // 1 = nps: acompañamiento y seguridad (escala 1-10)
   // 2 = q2: equipo de coordinación (escala 1-10)
   // 3 = q3 mejorarías
-  // 4 = q4 comentario libre
+  // 4 = q4: recomendación NPS (escala 1-10)
   // 'loading' = generando reseña
   // 'positive' = resultado NPS >= 6
   // 'negative' = resultado NPS 1-5
@@ -437,32 +437,48 @@ export default function Home() {
             </div>
           </div>
 
-          {/* STEP 4: Texto libre */}
+          {/* STEP 4: NPS recomendación */}
           <div
             className={`step${step === 4 ? " visible" : ""}`}
             role="group"
             aria-labelledby="q4-label"
           >
-            <div className="step-label">Para terminar</div>
+            <div className="step-label">Pregunta 4 de 4</div>
             <div
               className="step-question"
               id="q4-label"
               ref={step === 4 ? stepQuestionRef : null}
             >
-              Contanos lo que quieras sobre tu experiencia
+              ¿Qué tan probable es que nos recomiendes a un amigo, conocido o
+              familiar?
             </div>
-            <label htmlFor="feedbackText" className="sr-only">
-              Tu comentario
-            </label>
-            <textarea
-              id="feedbackText"
-              placeholder="Escribí acá todo lo que quieras compartir con nosotros..."
-              value={q4}
-              onChange={(e) => setQ4(e.target.value)}
-              aria-describedby="feedbackHint"
-            />
-            <div id="feedbackHint" className="hint-text">
-              Opcional — podés dejarlo en blanco.
+            <div
+              className="nps-grid"
+              role="radiogroup"
+              aria-label="Puntuación del 1 al 10"
+            >
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                <button
+                  key={n}
+                  className={`nps-btn${q4 === n ? " selected" : ""}`}
+                  onClick={() => setQ4(n)}
+                  aria-label={
+                    n === 1
+                      ? "1 — Nada probable"
+                      : n === 10
+                        ? "10 — Muy probable"
+                        : String(n)
+                  }
+                  role="radio"
+                  aria-checked={q4 === n}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <div className="nps-labels" aria-hidden="true">
+              <span>Nada probable</span>
+              <span>Muy probable</span>
             </div>
             <div className="btn-nav-row">
               <button
@@ -472,7 +488,12 @@ export default function Home() {
               >
                 <ArrowLeft />
               </button>
-              <button className="btn btn-primary" onClick={submitForm}>
+              <button
+                className="btn btn-primary"
+                disabled={q4 === 0}
+                aria-disabled={q4 === 0}
+                onClick={submitForm}
+              >
                 Enviar respuestas
                 <svg
                   width="16"

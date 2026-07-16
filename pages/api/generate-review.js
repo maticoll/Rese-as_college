@@ -15,7 +15,7 @@ Quien responde es ${nombre} ${apellido}, madre/padre de una viajera, y contestó
 - ¿Qué tan bien acompañada y segura se sintió tu hija con la logística y el equipo de College? (1-10): ${nps}
 - ¿Cómo calificás la cercanía, el liderazgo y la energía del equipo de coordinación en el día a día? (1-10): ${q2}
 - ¿Qué mejorarías?: ${q3}
-- Comentario adicional: ${q4 || "(ninguno)"}
+- ¿Qué tan probable es que nos recomiendes a un amigo, conocido o familiar? (1-10): ${q4}
 
 Generá una reseña en español rioplatense (tuteo), entusiasta y emotiva, de entre 4 y 6 oraciones.
 La reseña debe:
